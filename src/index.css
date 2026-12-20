@@ -1,0 +1,513 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Cinzel", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  /* Ivory Light theme tokens */
+  --bg-canvas: #faf8f3;
+  --bg-sidebar: #f1ede2;
+  --bg-surface: #ffffff;
+  --bg-surface-hover: #efe9dc;
+  --bg-elevated: #f6f2e8;
+  --bg-user-bubble: #ebe4d3;
+  --bg-composer: #ffffff;
+  --border-subtle: rgba(138, 108, 28, 0.16);
+  --border-strong: rgba(138, 108, 28, 0.36);
+  --text-primary: #161411;
+  --text-secondary: #564e41;
+  --text-muted: #766d5c;
+  --accent-gold: #9a7414;
+  --accent-gold-hover: #7d5d0f;
+  --accent-gold-champagne: #b88f28;
+  --accent-gold-soft: rgba(154, 116, 20, 0.1);
+  --accent-gold-text: #ffffff;
+  --gold-gradient: linear-gradient(135deg, #b58c24 0%, #9a7414 60%, #7d5d0f 100%);
+  --gold-gradient-hover: linear-gradient(135deg, #c69c2c 0%, #a8801a 60%, #8c6914 100%);
+  --danger: #b91c1c;
+  --danger-soft: rgba(185, 28, 28, 0.1);
+  --code-bg: #171512;
+  --code-text: #f3efe6;
+  --shadow-soft: 0 8px 30px rgba(23, 21, 18, 0.06);
+  --shadow-composer: 0 12px 36px rgba(23, 21, 18, 0.08);
+}
+
+.dark {
+  /* SV AI Official Black & Gold Theme */
+  --bg-canvas: #080808;
+  --bg-sidebar: #171717;
+  --bg-surface: #202020;
+  --bg-surface-hover: #282828;
+  --bg-elevated: #242424;
+  --bg-user-bubble: #1c1912;
+  --bg-composer: #171717;
+  --border-subtle: #333333;
+  --border-strong: rgba(212, 175, 55, 0.45);
+  --text-primary: #f5f5f5;
+  --text-secondary: #a3a3a3;
+  --text-muted: #9a9a9a;
+  --accent-gold: #d4af37;
+  --accent-gold-hover: #e5c65c;
+  --accent-gold-champagne: #e5c65c;
+  --accent-gold-soft: rgba(212, 175, 55, 0.14);
+  --accent-gold-text: #080808;
+  --gold-gradient: linear-gradient(135deg, #e5c65c 0%, #d4af37 56%, #b59124 100%);
+  --gold-gradient-hover: linear-gradient(135deg, #f0d77d 0%, #dec04d 56%, #c4a030 100%);
+  --danger: #f87171;
+  --danger-soft: rgba(248, 113, 113, 0.14);
+  --code-bg: #111111;
+  --code-text: #f5f5f5;
+  --shadow-soft: 0 10px 32px rgba(0, 0, 0, 0.42);
+  --shadow-composer: 0 16px 42px rgba(0, 0, 0, 0.56);
+}
+
+.theme-royal {
+  /* Royal Carbon — Pure Black & Champagne Gold */
+  --bg-canvas: #050505;
+  --bg-sidebar: #121212;
+  --bg-surface: #1b1b1b;
+  --bg-surface-hover: #242424;
+  --bg-elevated: #1f1f1f;
+  --bg-user-bubble: #1a160c;
+  --bg-composer: #141414;
+  --border-subtle: #333333;
+  --border-strong: rgba(229, 198, 92, 0.5);
+  --text-primary: #f8f8f8;
+  --text-secondary: #bdbdbd;
+  --text-muted: #a3a3a3;
+  --accent-gold: #e5c65c;
+  --accent-gold-hover: #f2dc89;
+  --accent-gold-champagne: #f2dc89;
+  --accent-gold-soft: rgba(229, 198, 92, 0.15);
+  --accent-gold-text: #050505;
+  --gold-gradient: linear-gradient(135deg, #f2dc89 0%, #e5c65c 56%, #c9a43d 100%);
+  --gold-gradient-hover: linear-gradient(135deg, #f7e8a9 0%, #ecd070 56%, #d4af48 100%);
+  --danger: #fb7185;
+  --danger-soft: rgba(251, 113, 133, 0.16);
+  --code-bg: #0c0c0c;
+  --code-text: #f5f5f5;
+  --shadow-soft: 0 12px 36px rgba(0, 0, 0, 0.52);
+  --shadow-composer: 0 18px 46px rgba(0, 0, 0, 0.64);
+}
+
+/* Accessibility: font scaling */
+html[data-font-size='small'] {
+  font-size: 14.5px;
+}
+html[data-font-size='normal'] {
+  font-size: 16px;
+}
+html[data-font-size='large'] {
+  font-size: 17.5px;
+}
+
+/* Accessibility: high contrast boost */
+html[data-high-contrast='true'] .dark,
+html[data-high-contrast='true'].dark {
+  --border-subtle: #575757;
+  --border-strong: #d4af37;
+  --text-secondary: #d4d4d4;
+  --text-muted: #c2c2c2;
+}
+html[data-high-contrast='true']:not(.dark) {
+  --border-subtle: rgba(110, 82, 16, 0.45);
+  --border-strong: #7d5d0f;
+  --text-secondary: #2e2920;
+  --text-muted: #453f34;
+}
+
+/* Accessibility: reduced motion toggle */
+html[data-reduce-motion='true'] *,
+html[data-reduce-motion='true'] *::before,
+html[data-reduce-motion='true'] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    height: 100dvh;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: clip;
+    margin: 0;
+    padding: 0;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  * {
+    border-color: var(--border-subtle);
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible,
+  [role='tab']:focus-visible,
+  [role='switch']:focus-visible {
+    outline: 2px solid var(--accent-gold);
+    outline-offset: 2px;
+  }
+}
+
+/* Skip to main content link for keyboard & screen-reader users */
+.sv-skip-link {
+  position: fixed;
+  top: -100px;
+  left: 0.75rem;
+  z-index: 100;
+  background: var(--accent-gold);
+  color: var(--accent-gold-text);
+  padding: 0.5rem 0.9rem;
+  border-radius: 0.75rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  transition: top 120ms ease;
+}
+.sv-skip-link:focus {
+  top: 0.75rem;
+}
+
+/* Primary metallic gold CTA button */
+.sv-gold-btn {
+  background-image: var(--gold-gradient);
+  color: var(--accent-gold-text);
+  transition: transform 160ms cubic-bezier(0.16, 1, 0.3, 1), filter 160ms ease, opacity 160ms ease;
+}
+
+.sv-gold-btn:hover:not(:disabled) {
+  background-image: var(--gold-gradient-hover);
+  filter: brightness(1.03);
+}
+
+.sv-gold-btn:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+/* Subtle luxury card lift */
+.sv-card-hover {
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1), border-color 180ms ease, background-color 180ms ease;
+}
+
+.sv-card-hover:hover {
+  transform: translateY(-2px);
+}
+
+.sv-card-hover:active {
+  transform: translateY(0);
+}
+
+/* Custom sleek scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-subtle);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--border-strong);
+}
+
+/* Markdown prose inside AI responses */
+.sv-prose {
+  font-size: 0.96875rem;
+  line-height: 1.72;
+  letter-spacing: 0.005em;
+  color: var(--text-primary);
+  word-break: break-word;
+}
+
+.sv-prose p {
+  margin-top: 0;
+  margin-bottom: 0.85em;
+}
+
+.sv-prose p:last-child {
+  margin-bottom: 0;
+}
+
+.sv-prose h1,
+.sv-prose h2,
+.sv-prose h3,
+.sv-prose h4 {
+  color: var(--text-primary);
+  font-weight: 600;
+  line-height: 1.35;
+  margin-top: 1.25em;
+  margin-bottom: 0.5em;
+}
+
+.sv-prose h1 {
+  font-size: 1.35rem;
+}
+
+.sv-prose h2 {
+  font-size: 1.2rem;
+}
+
+.sv-prose h3 {
+  font-size: 1.05rem;
+}
+
+.sv-prose ul,
+.sv-prose ol {
+  margin: 0.5em 0 0.95em;
+  padding-left: 1.4rem;
+}
+
+.sv-prose ul {
+  list-style-type: disc;
+}
+
+.sv-prose ol {
+  list-style-type: decimal;
+}
+
+.sv-prose li {
+  margin-bottom: 0.3em;
+}
+
+.sv-prose li > p {
+  margin-bottom: 0.25em;
+}
+
+.sv-prose blockquote {
+  margin: 0.85em 0;
+  padding: 0.65rem 1rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: 0.75rem;
+  background-color: var(--accent-gold-soft);
+  color: var(--text-secondary);
+}
+
+.sv-prose strong {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.sv-prose a {
+  color: var(--accent-gold);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.sv-prose hr {
+  border: none;
+  border-top: 1px solid var(--border-subtle);
+  margin: 1.25em 0;
+}
+
+.sv-prose table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0.9em 0;
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.sv-prose th,
+.sv-prose td {
+  padding: 0.55rem 0.75rem;
+  border: 1px solid var(--border-subtle);
+  text-align: left;
+}
+
+.sv-prose th {
+  background-color: var(--bg-surface-hover);
+  font-weight: 600;
+}
+
+.sv-prose :not(pre) > code {
+  font-family: var(--font-mono);
+  font-size: 0.84em;
+  padding: 0.14em 0.42em;
+  border-radius: 0.35rem;
+  background-color: var(--accent-gold-soft);
+  color: var(--accent-gold);
+  border: 1px solid var(--border-subtle);
+}
+
+/* Highlight.js warm black & gold harmony */
+.hljs {
+  color: #f3efe6;
+  background: transparent;
+}
+.hljs-comment,
+.hljs-quote {
+  color: #7d796f;
+  font-style: italic;
+}
+.hljs-keyword,
+.hljs-selector-tag,
+.hljs-literal {
+  color: #e5c65c;
+}
+.hljs-string,
+.hljs-doctag,
+.hljs-regexp {
+  color: #b7d799;
+}
+.hljs-title,
+.hljs-section,
+.hljs-selector-id,
+.hljs-type,
+.hljs-built_in {
+  color: #8cc9e8;
+}
+.hljs-number,
+.hljs-attr,
+.hljs-attribute,
+.hljs-variable,
+.hljs-template-variable {
+  color: #ebb07e;
+}
+.hljs-meta,
+.hljs-symbol {
+  color: #d4af37;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@keyframes svFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.sv-fade-in {
+  animation: svFadeIn 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes svPulseDot {
+  0%,
+  80%,
+  100% {
+    opacity: 0.3;
+    transform: scale(0.85);
+  }
+  40% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.sv-typing-dot {
+  animation: svPulseDot 1.2s infinite ease-in-out;
+}
+
+/* Devotional Namam startup screen animations (~2s total sequence) */
+@keyframes svNamamAura {
+  0% {
+    opacity: 0;
+    transform: scale(0.76);
+  }
+  38% {
+    opacity: 0.9;
+    transform: scale(1.02);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+  100% {
+    opacity: 0.85;
+    transform: scale(1.04);
+  }
+}
+
+@keyframes svNamamPulse {
+  0% {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  35% {
+    opacity: 0.55;
+    transform: scale(0.98);
+  }
+  62% {
+    opacity: 1;
+    transform: scale(1.16);
+  }
+  82% {
+    opacity: 0.72;
+    transform: scale(1.04);
+  }
+  100% {
+    opacity: 0.78;
+    transform: scale(1.06);
+  }
+}
+
+@keyframes svNamamLogoReveal {
+  0% {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  12% {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  52% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  72% {
+    opacity: 1;
+    transform: scale(1.025);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.sv-namam-aura {
+  animation: svNamamAura 1750ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.sv-namam-pulse {
+  animation: svNamamPulse 1750ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.sv-namam-logo-reveal {
+  opacity: 0;
+  animation: svNamamLogoReveal 1750ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+

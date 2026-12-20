@@ -1,0 +1,6 @@
+{
+  "name": "SV AI",
+  "description": "Sri Venkateswara Artificial Intelligence — A premium black-and-gold AI assistant for chat, study help, coding, vision, documents, voice, and live web search.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
